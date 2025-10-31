@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉 عيد ميلاد سعيد يا أتش! 🎉</title>
+  <style>
+    :root {
+      --primary-color: #ff4da6;
+      --secondary-color: #0f0;
+      --accent-color: #ffd700;
+      --text-color: #fff;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+      color: var(--text-color);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      position: relative;
+    }
+
+    .header {
+      margin-top: 10px;
+      font-size: clamp(20px, 5vw, 30px);
+      font-weight: bold;
+      text-align: center;
+      color: var(--primary-color);
+      text-shadow: 0 0 15px #ff66b2, 0 0 30px #ff99cc;
+      z-index: 10;
+      position: relative;
+      animation: pulse 2s infinite;
+      padding: 0 10px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .msg {
+      font-size: clamp(16px, 4vw, 20px);
+      text-align: center;
+      white-space: pre-line;
+      border: 2px solid var(--primary-color);
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px var(--primary-color);
+      background: rgba(255, 77, 166, 0.15);
+      margin-top: 5px;
+      z-index: 10;
+      position: relative;
+      max-width: 90%;
+      line-height: 1.6;
+    }
+
+    canvas {
+      margin-top: 10px;
+      width: 100vw;
+      height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    .controls {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .control-btn {
+      background: rgba(255, 77, 166, 0.7);
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 0 10px var(--primary-color);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .control-btn:hover {
+      background: rgba(255, 77, 166, 0.9);
+      transform: scale(1.1);
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #f00;
+      top: 0;
+      opacity: 0;
+      z-index: 5;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .cake {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: none;
+    }
+
+    .cake-base {
+      width: 200px;
+      height: 80px;
+      background: linear-gradient(to bottom, #ff9999, #ff4da6);
+      border-radius: 10px 10px 0 0;
+      position: relative;
+      box-shadow: 0 0 20px var(--primary-color);
+    }
+
+    .cake-top {
+      width: 220px;
+      height: 40px;
+      background: linear-gradient(to bottom, #ffcccc, #ff99cc);
+      border-radius: 10px 10px 0 0;
+      position: absolute;
+      top: -40px;
+      left: -10px;
+      box-shadow: 0 0 15px #ff99cc;
+    }
+
+    .cake-number {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 50px;
+      font-weight: bold;
+      color: var(--accent-color);
+      text-shadow: 
+        0 0 10px var(--accent-color),
+        0 0 20px #FFA500,
+        0 0 30px #FF8C00,
+        2px 2px 4px rgba(0,0,0,0.5);
+      animation: numberGlow 2s ease-in-out infinite;
+    }
+
+    .cake-letters {
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--primary-color);
+      text-shadow: 
+        0 0 8px var(--primary-color),
+        0 0 15px #ff99cc,
+        1px 1px 3px rgba(0,0,0,0.4);
+      letter-spacing: 3px;
+      animation: lettersShine 1.5s ease-in-out infinite;
+    }
+
+    @keyframes numberGlow {
+      0%, 100% {
+        text-shadow: 
+          0 0 10px var(--accent-color),
+          0 0 20px #FFA500,
+          0 0 30px #FF8C00,
+          2px 2px 4px rgba(0,0,0,0.5);
+      }
+      50% {
+        text-shadow: 
+          0 0 20px var(--accent-color),
+          0 0 30px #FFA500,
+          0 0 40px #FF8C00,
+          0 0 50px var(--accent-color),
+          2px 2px 4px rgba(0,0,0,0.5);
+      }
+    }
+
+    @keyframes lettersShine {
+      0%, 100% {
+        text-shadow: 
+          0 0 8px var(--primary-color),
+          0 0 15px #ff99cc,
+          1px 1px 3px rgba(0,0,0,0.4);
+      }
+      50% {
+        text-shadow: 
+          0 0 15px var(--primary-color),
+          0 0 25px #ff99cc,
+          0 0 35px #ffccff,
+          1px 1px 3px rgba(0,0,0,0.4);
+      }
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 20px;
+      z-index: 15;
+      animation: sparkleAnim 2s ease-in-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes sparkleAnim {
+      0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.5) rotate(180deg);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0) rotate(360deg);
+      }
+    }
+
+    .floating-emoji {
+      position: absolute;
+      font-size: 30px;
+      z-index: 9;
+      animation: floatEmoji 8s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatEmoji {
+      0% {
+        opacity: 1;
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-100px) translateX(50px) rotate(720deg);
+      }
+    }
+
+    .balloon {
+      position: absolute;
+      width: 40px;
+      height: 50px;
+      border-radius: 50%;
+      z-index: 4;
+      display: none;
+    }
+
+    .balloon-string {
+      position: absolute;
+      width: 2px;
+      height: 100px;
+      background: white;
+      top: 50px;
+      left: 20px;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh);
+      }
+      100% {
+        transform: translateY(-100px);
+      }
+    }
+
+    .firework {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      z-index: 6;
+      display: none;
+    }
+
+    @keyframes explode {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(20);
+        opacity: 0;
+      }
+    }
+
+    .gift-box {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(45deg, var(--primary-color), #ff99cc);
+      border-radius: 10px;
+      z-index: 5;
+      display: none;
+      cursor: pointer;
+      box-shadow: 0 0 20px var(--primary-color);
+      animation: bounce 2s infinite;
+    }
+
+    .gift-ribbon {
+      position: absolute;
+      width: 10px;
+      height: 100%;
+      background: gold;
+      left: 35px;
+      box-shadow: 0 0 10px gold;
+    }
+
+    .gift-bow {
+      position: absolute;
+      width: 40px;
+      height: 20px;
+      background: gold;
+      border-radius: 50%;
+      top: -10px;
+      left: 20px;
+      box-shadow: 0 0 15px gold;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .popup-message {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 77, 166, 0.95);
+      padding: 30px;
+      border-radius: 20px;
+      font-size: 24px;
+      color: white;
+      font-weight: bold;
+      z-index: 100;
+      display: none;
+      box-shadow: 0 0 40px var(--primary-color);
+      text-align: center;
+      max-width: 80%;
+      animation: popIn 0.5s;
+    }
+
+    @keyframes popIn {
+      0% { transform: translate(-50%, -50%) scale(0); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .music-note {
+      position: absolute;
+      font-size: 30px;
+      z-index: 7;
+      animation: musicFloat 3s linear forwards;
+      opacity: 0;
+    }
+
+    @keyframes musicFloat {
+      0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-200px) rotate(360deg);
+      }
+    }
+
+    .crown {
+      position: absolute;
+      font-size: 50px;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      animation: crownFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes crownFloat {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-20px); }
+    }
+
+    .mobile-warning {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      color: white;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-warning {
+        display: flex;
+      }
+      
+      .controls {
+        bottom: 10px;
+        left: 10px;
+      }
+      
+      .control-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-warning">
+    <h2>🎉 عيد ميلاد سعيد! 🎉</h2>
+    <p>لأفضل تجربة، يرجى تدوير هاتفك إلى الوضع الأفقي</p>
+    <p>أو فتح الصفحة على جهاز كمبيوتر</p>
+  </div>
+
+  <div class="header">🎀 عيد ميلاد سعيد يا إتش! 🎀<span class="crown">👑</span></div>
+  <div class="msg" id="msg"></div>
+
+  <div class="cake" id="cake">
+    <div class="cake-top"></div>
+    <div class="cake-base"></div>
+    <div class="cake-number">15</div>
+    <div class="cake-letters">M & H</div>
+  </div>
+
+  <div class="gift-box" id="giftBox">
+    <div class="gift-ribbon"></div>
+    <div class="gift-bow"></div>
+  </div>
+
+  <div class="popup-message" id="popupMessage"></div>
+
+  <div class="controls">
+    <button class="control-btn" id="musicToggle" title="تشغيل/إيقاف الموسيقى">🎵</button>
+    <button class="control-btn" id="confettiBtn" title="إطلاق الكونفيتي">🎉</button>
+    <button class="control-btn" id="fireworksBtn" title="إطلاق الألعاب النارية">🎆</button>
+    <button class="control-btn" id="effectsBtn" title="تغيير التأثيرات">✨</button>
+  </div>
+
+  <canvas id="cakeCanvas"></canvas>
+
+  <audio id="audio" loop>
+    <!-- سيتم استخدام الموسيقى من الملف المرفق -->
+    <source src="attached_assets/0UkIrlFKHng_1761779899181.m4a" type="audio/mp4">
+  </audio>
+
+  <script>
+    // رسائل عشوائية
+    const randomMessages = [
+      "كل سنة وإنت طيب يا غالي ❤️",
+      "يارب تكون أسعد واحد في الدنيا 🌟",
+      "ربنا يحفظك ويحميك يا رب 🙏",
+      "إنت أحسن أخ في الكون 🌍",
+      "كل سنة وانت طيب يا قلب أخوك ⭐",
+      "يارب السنة الجاية تكون أحلى 🎯",
+      "كل عام وإنت بخير وصحة وسعادة 💚",
+      "ربنا يوفقك في كل حاجة 🎓",
+      "محظوظ إن عندي أخ زيك 💎",
+      "إنت أكتر من صاحب انت اخ بجد 👑",
+      "يارب دايماً تفضل بالسعادة دي 🌈",
+      "أعز الناس على قلبي ❤️‍🔥",
+      "ربنا يخليك ليا يا حبيبي 🤲",
+      "إنت مش بس أخ، إنت صديق العمر 🎭",
+      "بحبك يا أحلى أخ 💝",
+      "هنطفي الشمع امتي 😂 🌠"
+    ];
+
+    // رسالة التهنئة
+    const text = "إنت كملت 15 سنة 🥳\nربنا يطوّل عمرك يا صحبي ❤️\nوأشوفك أحسن الناس يا رب 🙏\nأغلى أخ في الدنيا 💋😂";
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("msg").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 60);
+      }
+    }
+    typeWriter();
+
+    const canvas = document.getElementById("cakeCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const chars = "01¥Ψ☯⌘#%&$§🎂🎉🎁🎈✨💝🎊🌟⭐";
+    const flames = [];
+    const drops = [];
+
+    const fontSize = 16;
+    const columns = Math.floor(canvas.width / fontSize);
+
+    for (let x = 0; x < columns; x++) {
+      drops[x] = Math.random() * canvas.height;
+    }
+
+    let colors = ["#0f0", "#ff4da6", "#00ffff", "#ffff00", "#ff9900"];
+    let currentColorIndex = 0;
+    let currentEffectIndex = 0;
+
+    function drawCakeMatrix() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.1)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = colors[currentColorIndex];
+      ctx.font = fontSize + "px monospace";
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars.charAt(Math.floor(Math.random() * chars.length));
+        const x = i * fontSize;
+        const y = drops[i] * fontSize;
+
+        ctx.fillText(text, x, y);
+
+        if (y > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+
+          flames.push({
+            x: x,
+            y: canvas.height - 200,
+            char: chars.charAt(Math.floor(Math.random() * chars.length)),
+            speed: 1 + Math.random() * 1.5,
+            size: 14 + Math.random() * 6,
+          });
+        }
+        drops[i]++;
+      }
+
+      for (let j = 0; j < flames.length; j++) {
+        let f = flames[j];
+        ctx.fillStyle = colors[currentColorIndex];
+        ctx.font = f.size + "px monospace";
+        ctx.fillText(f.char, f.x, f.y);
+        f.y -= f.speed;
+
+        if (f.y < 50) {
+          flames.splice(j, 1);
+          j--;
+        }
+      }
+    }
+
+    // تأثير النجوم
+    const stars = [];
+    for (let i = 0; i < 100; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 3,
+        speed: Math.random() * 0.5
+      });
+    }
+
+    function drawStars() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.1)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = colors[currentColorIndex];
+      for (let i = 0; i < stars.length; i++) {
+        const star = stars[i];
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        star.y += star.speed;
+        if (star.y > canvas.height) {
+          star.y = 0;
+          star.x = Math.random() * canvas.width;
+        }
+      }
+    }
+
+    // تأثير القلب
+    let heartParticles = [];
+    function drawHeart() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.1)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (heartParticles.length < 200) {
+        for (let i = 0; i < 5; i++) {
+          heartParticles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 5 + 2,
+            speedX: (Math.random() - 0.5) * 2,
+            speedY: (Math.random() - 0.5) * 2,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      for (let i = 0; i < heartParticles.length; i++) {
+        const p = heartParticles[i];
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        p.x += p.speedX;
+        p.y += p.speedY;
+
+        if (p.x < 0 || p.x > canvas.width || p.y < 0 || p.y > canvas.height) {
+          heartParticles.splice(i, 1);
+          i--;
+        }
+      }
+
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+      const size = 50;
+
+      ctx.fillStyle = colors[currentColorIndex];
+      ctx.beginPath();
+      for (let i = 0; i < 360; i++) {
+        const angle = i * Math.PI / 180;
+        const x = centerX + size * 16 * Math.pow(Math.sin(angle), 3);
+        const y = centerY - size * (13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle));
+        if (i === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // تأثير السبيرال
+    let spiralAngle = 0;
+    function drawSpiral() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+
+      for (let i = 0; i < 100; i++) {
+        const angle = spiralAngle + i * 0.1;
+        const radius = i * 3;
+        const x = centerX + Math.cos(angle) * radius;
+        const y = centerY + Math.sin(angle) * radius;
+
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      spiralAngle += 0.05;
+    }
+
+    const effects = [drawCakeMatrix, drawStars, drawHeart, drawSpiral];
+
+    function animate() {
+      effects[currentEffectIndex]();
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    // التحكم في الصوت
+    const audio = document.getElementById("audio");
+    audio.volume = 0.5;
+    let musicPlaying = false;
+
+    function toggleMusic() {
+      if (musicPlaying) {
+        audio.pause();
+        musicPlaying = false;
+        document.getElementById("musicToggle").innerHTML = "🔇";
+      } else {
+        audio.play().catch(e => {
+          console.log("لم يتمكن من تشغيل الموسيقى تلقائياً:", e);
+        });
+        musicPlaying = true;
+        document.getElementById("musicToggle").innerHTML = "🎵";
+        createMusicNotes();
+      }
+    }
+
+    // نوتات موسيقية متحركة
+    function createMusicNotes() {
+      const notes = ['🎵', '🎶', '🎼'];
+      for (let i = 0; i < 10; i++) {
+        setTimeout(() => {
+          const note = document.createElement('div');
+          note.className = 'music-note';
+          note.textContent = notes[Math.floor(Math.random() * notes.length)];
+          note.style.left = Math.random() * 100 + 'vw';
+          note.style.bottom = '20px';
+          document.body.appendChild(note);
+
+          setTimeout(() => note.remove(), 3000);
+        }, i * 200);
+      }
+    }
+
+    // إضافة الكونفيتي
+    function createConfetti() {
+      const confettiCount = 150;
+      const colors = ['#ff4da6', '#00ffff', '#ffff00', '#0f0', '#ff9900'];
+
+      for (let i = 0; i < confettiCount; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animation = `confetti-fall ${Math.random() * 3 + 2}s linear forwards`;
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 5000);
+      }
+    }
+
+    // إضافة بالونات
+    function createBalloons() {
+      const balloonColors = ['#ff4da6', '#00ffff', '#ffff00', '#0f0', '#ff9900', '#ff66b2'];
+
+      for (let i = 0; i < 15; i++) {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        balloon.style.left = Math.random() * 90 + 5 + 'vw';
+        balloon.style.backgroundColor = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+        balloon.style.animation = `float ${Math.random() * 10 + 10}s linear forwards`;
+
+        const string = document.createElement('div');
+        string.className = 'balloon-string';
+        balloon.appendChild(string);
+
+        document.body.appendChild(balloon);
+
+        setTimeout(() => {
+          balloon.style.display = 'block';
+        }, 100);
+
+        setTimeout(() => {
+          balloon.remove();
+        }, 15000);
+      }
+    }
+
+    // إضافة نجوم لامعة
+    function createSparkles() {
+      const sparkleEmojis = ['✨', '⭐', '🌟', '💫', '⚡'];
+      for (let i = 0; i < 25; i++) {
+        setTimeout(() => {
+          const sparkle = document.createElement('div');
+          sparkle.className = 'sparkle';
+          sparkle.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
+          sparkle.style.left = Math.random() * 100 + 'vw';
+          sparkle.style.top = Math.random() * 100 + 'vh';
+          document.body.appendChild(sparkle);
+
+          setTimeout(() => sparkle.remove(), 2000);
+        }, i * 100);
+      }
+    }
+
+    // إضافة ايموجي طائرة
+    function createFloatingEmojis() {
+      const emojis = ['🎂', '🎁', '🎈', '🎉', '🎊', '🥳', '🍰', '🧁'];
+      for (let i = 0; i < 12; i++) {
+        setTimeout(() => {
+          const emoji = document.createElement('div');
+          emoji.className = 'floating-emoji';
+          emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          emoji.style.left = Math.random() * 90 + 5 + 'vw';
+          emoji.style.fontSize = (Math.random() * 20 + 25) + 'px';
+          document.body.appendChild(emoji);
+
+          setTimeout(() => emoji.remove(), 8000);
+        }, i * 400);
+      }
+    }
+
+    // إضافة ألعاب نارية
+    function createFireworks() {
+      const fireworkColors = ['#ff4da6', '#00ffff', '#ffff00', '#0f0', '#ff9900', '#ffffff'];
+
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const firework = document.createElement('div');
+          firework.className = 'firework';
+          firework.style.left = Math.random() * 80 + 10 + 'vw';
+          firework.style.top = Math.random() * 50 + 10 + 'vh';
+          firework.style.backgroundColor = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+          firework.style.animation = `explode ${Math.random() * 1 + 1}s ease-out forwards`;
+
+          document.body.appendChild(firework);
+
+          setTimeout(() => {
+            firework.remove();
+          }, 2000);
+        }, i * 800);
+      }
+    }
+
+    // إظهار الكعكة
+    function showCake() {
+      document.getElementById("cake").style.display = "block";
+      setTimeout(() => {
+        document.getElementById("cake").style.display = "none";
+      }, 5000);
+    }
+
+    // إظهار الهدية
+    function showGift() {
+      const gift = document.getElementById("giftBox");
+      gift.style.display = "block";
+      gift.style.left = Math.random() * 80 + 10 + 'vw';
+      gift.style.top = Math.random() * 60 + 20 + 'vh';
+
+      gift.onclick = function() {
+        createConfetti();
+        showRandomMessage();
+        gift.style.display = "none";
+      };
+
+      setTimeout(() => {
+        gift.style.display = "none";
+      }, 10000);
+    }
+
+    // إظهار رسالة عشوائية
+    function showRandomMessage() {
+      const popup = document.getElementById("popupMessage");
+      const message = randomMessages[Math.floor(Math.random() * randomMessages.length)];
+      popup.textContent = message;
+      popup.style.display = "block";
+
+      setTimeout(() => {
+        popup.style.display = "none";
+      }, 3000);
+    }
+
+    // تأثير القلوب المتطايرة
+    function createHearts() {
+      const hearts = ['❤️', '💖', '💝', '💗', '💓'];
+      for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.className = 'music-note';
+          heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.bottom = '0';
+          heart.style.fontSize = (Math.random() * 20 + 30) + 'px';
+          document.body.appendChild(heart);
+
+          setTimeout(() => heart.remove(), 3000);
+        }, i * 200);
+      }
+    }
+
+    // رسائل تشجيعية منبثقة
+    function showEncouragingMessages() {
+      const messages = [
+        "كل سنة وانت طيب يا أتش 🎉 يومك مميز زيّك بالضبط 🌟",
+        "أفتخر بيك دايمًا يا أتش، وجودك في حياتنا مكسب كبير 💎",
+        "عيد ميلاد سعيد يا صاحبي، ربنا يحققلك كل اللي نفسك فيه 🎯",
+        "يوم ميلادك مش عادي، لأنه يوم ميلاد شخص غالي جدًا علينا 🤝",
+        "دايمًا ضحكتك منوّرة، وسنينك الجاية أجمل بإذن الله يا أتش 🎂"
+      ];
+      
+      let messageIndex = 0;
+      const interval = setInterval(() => {
+        if (messageIndex < messages.length) {
+          showCustomMessage(messages[messageIndex]);
+          messageIndex++;
+        } else {
+          clearInterval(interval);
+        }
+      }, 6000);
+    }
+
+    function showCustomMessage(msg) {
+      const popup = document.getElementById("popupMessage");
+      popup.textContent = msg;
+      popup.style.display = "block";
+
+      setTimeout(() => {
+        popup.style.display = "none";
+      }, 4000);
+    }
+
+    // تغيير التأثير
+    function changeEffect() {
+      currentColorIndex = (currentColorIndex + 1) % colors.length;
+      currentEffectIndex = (currentEffectIndex + 1) % effects.length;
+    }
+
+    // تغيير التأثيرات تلقائياً
+    function autoChangeEffects() {
+      setInterval(() => {
+        currentColorIndex = (currentColorIndex + 1) % colors.length;
+        currentEffectIndex = (currentEffectIndex + 1) % effects.length;
+      }, 10000);
+    }
+
+    // جدولة الأحداث التلقائية
+    function scheduleEvents() {
+      setTimeout(createConfetti, 2000);
+      setTimeout(createSparkles, 3000);
+
+      setTimeout(() => {
+        showCake();
+      }, 4000);
+
+      setTimeout(createHearts, 6000);
+      setTimeout(createFloatingEmojis, 7000);
+      setTimeout(createBalloons, 8000);
+      setTimeout(showEncouragingMessages, 9000);
+      setTimeout(createFireworks, 12000);
+      setTimeout(createSparkles, 14000);
+      setTimeout(createConfetti, 16000);
+      setTimeout(showGift, 18000);
+
+      setTimeout(() => {
+        showCake();
+      }, 20000);
+
+      setTimeout(createHearts, 22000);
+      setTimeout(createFloatingEmojis, 23000);
+      setTimeout(createFireworks, 24000);
+      setTimeout(createSparkles, 26000);
+      setTimeout(createBalloons, 28000);
+      setTimeout(createConfetti, 32000);
+      
+      // تكرار بعض التأثيرات
+      setInterval(() => {
+        createHearts();
+        if (Math.random() > 0.5) createSparkles();
+      }, 40000);
+    }
+
+    // إعداد عناصر التحكم
+    function setupControls() {
+      document.getElementById("musicToggle").addEventListener("click", toggleMusic);
+      document.getElementById("confettiBtn").addEventListener("click", createConfetti);
+      document.getElementById("fireworksBtn").addEventListener("click", createFireworks);
+      document.getElementById("effectsBtn").addEventListener("click", changeEffect);
+    }
+
+    // بدء كل التأثيرات التلقائية
+    window.addEventListener('load', function() {
+      setupControls();
+      autoChangeEffects();
+      scheduleEvents();
+      
+      // محاولة تشغيل الموسيقى تلقائياً
+      setTimeout(() => {
+        toggleMusic();
+      }, 1000);
+    });
+
+    // تكبير وتصغير النافذة
+    window.addEventListener('resize', function() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      
+      // إعادة حساب الأعمدة لمصفوفة المطر
+      const newColumns = Math.floor(canvas.width / fontSize);
+      if (newColumns !== columns) {
+        drops.length = newColumns;
+        for (let x = 0; x < newColumns; x++) {
+          if (!drops[x]) drops[x] = Math.random() * canvas.height;
+        }
+      }
+    });
+
+    // إخفاء تحذير الهاتف المحمول عند تدوير الشاشة
+    window.addEventListener('orientationchange', function() {
+      if (window.innerWidth > window.innerHeight) {
+        document.querySelector('.mobile-warning').style.display = 'none';
+      } else {
+        document.querySelector('.mobile-warning').style.display = 'flex';
+      }
+    });
+  </script>
+</body>
+</html>
